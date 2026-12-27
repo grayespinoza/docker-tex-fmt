@@ -1,4 +1,4 @@
-FROM alpine:3.23.4 AS base
+FROM docker.io/alpine:3.23.4 AS base
 
 ARG TEX_FMT_VERSION=v0.5.7
 
@@ -12,7 +12,7 @@ RUN \
   tar -xzf /tmp/tex-fmt.tar.gz -C /tmp && \
   chmod +x /tmp/tex-fmt
 
-FROM alpine:3.23.4
+FROM docker.io/alpine:3.23.4
 
 COPY --from=base /tmp/tex-fmt /usr/local/bin/tex-fmt
 
